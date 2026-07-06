@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ginger Up Business Manager Dashboard</title>
+  <style>
+    :root {
+      --ink: #17211c;
+      --muted: #5d6b63;
+      --line: #d9e4dc;
+      --line-strong: #b8cbbb;
+      --paper: #fbfdfb;
+      --panel: #ffffff;
+      --green: #1f6f46;
+      --green-dark: #12442b;
+      --green-soft: #e9f6ee;
+      --yellow: #f4c542;
+      --yellow-soft: #fff7d8;
+      --red: #c74343;
+      --red-soft: #fde8e8;
+      --blue: #2f6db3;
+      --blue-soft: #e8f1fc;
+      --shadow: 0 18px 40px rgba(18, 68, 43, 0.08);
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef5ef;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    aside {
+      background: var(--green-dark);
+      color: white;
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: grid;
+      gap: 6px;
+      padding: 0 6px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.05;
+    }
+
+    .brand span {
+      color: #cfe8d5;
+      font-size: 13px;
+    }
+
+    nav {
+      display: grid;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .tab {
+      border: 0;
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      color: #eaf6ee;
+      background: transparent;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tab:hover,
+    .tab.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #88d19b;
+      flex: 0 0 auto;
+    }
+
+    main {
+      min-width: 0;
+      padding: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .title h2 {
+      margin: 0 0 4px;
+      font-size: 24px;
+    }
+
+    .title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .control {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 7px;
+      min-height: 38px;
+      padding: 8px 10px;
+      color: var(--ink);
+    }
+
+    .money-input {
+      width: 138px;
+    }
+
+    .btn {
+      border: 0;
+      min-height: 38px;
+      border-radius: 7px;
+      padding: 8px 12px;
+      color: white;
+      background: var(--green);
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    .btn.secondary {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .kpis {
+      grid-template-columns: repeat(6, minmax(130px, 1fr));
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi {
+      padding: 15px;
+      min-height: 108px;
+      display: grid;
+      gap: 8px;
+      align-content: space-between;
+    }
+
+    .kpi label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .kpi strong {
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .kpi small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-good {
+      color: var(--green);
+    }
+
+    .status-warn {
+      color: #9b6a00;
+    }
+
+    .status-bad {
+      color: var(--red);
+    }
+
+    .section {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .layout-two {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 16px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .flow {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--paper);
+    }
+
+    .flow-row b {
+      font-size: 13px;
+    }
+
+    .flow-path {
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .risk-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .risk {
+      padding: 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: grid;
+      gap: 4px;
+    }
+
+    .risk b {
+      font-size: 13px;
+    }
+
+    .risk span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 5px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .track {
+      height: 12px;
+      background: #edf3ee;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    .fill.yellow {
+      background: var(--yellow);
+    }
+
+    .fill.red {
+      background: var(--red);
+    }
+
+    .donut-wrap {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .donut {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      background: conic-gradient(var(--green) 0deg, var(--green) 0deg, var(--red) 0deg);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .donut::after {
+      content: "";
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .donut span {
+      position: relative;
+      z-index: 1;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 9px;
+      vertical-align: top;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      color: #26362d;
+      background: var(--green-soft);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    tbody tr:hover {
+      background: #f8fbf8;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill.good {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .pill.warn {
+      background: var(--yellow-soft);
+      color: #8a6000;
+    }
+
+    .pill.bad {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      min-height: 38px;
+      padding: 8px 10px;
+      background: white;
+      color: var(--ink);
+    }
+
+    .report-box {
+      white-space: pre-line;
+      background: #f8fbf8;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 14px;
+      min-height: 220px;
+      line-height: 1.55;
+      color: #26362d;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 1100px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+        height: auto;
+      }
+
+      nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .kpis,
+      .chart-grid,
+      .layout-two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 14px;
+      }
+
+      .topbar,
+      .controls {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      nav,
+      .kpis,
+      .chart-grid,
+      .layout-two,
+      .form-grid,
+      .donut-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        padding: 18px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <h1>Ginger Up</h1>
+        <span>Business Manager Control Dashboard</span>
+      </div>
+      <nav aria-label="Dashboard sections">
+        <button class="tab active" data-tab="overview"><span class="dot"></span>Overview</button>
+        <button class="tab" data-tab="distribution"><span class="dot"></span>Distribution</button>
+        <button class="tab" data-tab="repayments"><span class="dot"></span>Repayments</button>
+        <button class="tab" data-tab="field"><span class="dot"></span>Field Activity</button>
+        <button class="tab" data-tab="pricing"><span class="dot"></span>Price Control</button>
+        <button class="tab" data-tab="report"><span class="dot"></span>MD Report</button>
+      </nav>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="title">
+          <h2>MD Operating View</h2>
+          <p>Track stock, cash, profit, bulk breakers, retailers, price discipline, and field movement. Daily entries are saved in this browser.</p>
+        </div>
+        <div class="controls">
+          <input class="control" id="reportDate" type="date" value="2026-07-01" />
+          <select class="control" id="channelFilter">
+            <option value="all">All channels</option>
+            <option value="Bulk Breaker">Bulk Breakers</option>
+            <option value="Retailer">Retailers</option>
+          </select>
+          <label class="control">Cost/carton
+            <input class="control money-input" id="costInput" type="number" min="0" value="200" />
+          </label>
+          <label class="control">Women share %
+            <input class="control money-input" id="womenShareInput" type="number" min="0" max="100" value="100" />
+          </label>
+          <button class="btn secondary" id="resetData">Reset sample data</button>
+        </div>
+      </div>
+
+      <div class="grid kpis" id="kpis"></div>
+
+      <section class="section active" id="overview">
+        <div class="layout-two">
+          <div class="card panel">
+            <h3>Business Flow</h3>
+            <div class="flow">
+              <div class="flow-row">
+                <b>Former Flow</b>
+                <div class="flow-path">Ginger Up -> Middleman -> Retailer -> Consumer</div>
+              </div>
+              <div class="flow-row">
+                <b>Direct Flow</b>
+                <div class="flow-path">Ginger Up -> Retailer at NGN 270 -> Consumer at NGN 300</div>
+              </div>
+              <div class="flow-row">
+                <b>Empowerment Flow</b>
+                <div class="flow-path">Ginger Up -> Women Bulk Breakers at NGN 230 -> Retailers at NGN 270 -> Consumers at NGN 300</div>
+              </div>
+              <div class="flow-row">
+                <b>Manager Role</b>
+                <div class="flow-path">MD's operating eye: controls records, cash, stock, field reports, price discipline, and risks.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <h3>Profit Model</h3>
+            <div class="risk-list" id="controlQuestions"></div>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="card panel">
+            <h3>Cartons by Channel</h3>
+            <div class="bars" id="channelBars"></div>
+          </div>
+          <div class="card panel">
+            <h3>Price Compliance</h3>
+            <div class="donut-wrap">
+              <div class="donut" id="complianceDonut"><span id="complianceText">0%</span></div>
+              <div class="risk-list" id="priceSummary"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="distribution">
+        <div class="card panel" style="margin-bottom: 14px;">
+          <h3>Add Stock Issue</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="stockChannel">Channel</label>
+              <select id="stockChannel">
+                <option>Bulk Breaker</option>
+                <option>Retailer</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stockReceiverId">Receiver ID</label>
+              <input id="stockReceiverId" value="BB-004" />
+            </div>
+            <div class="field">
+              <label for="stockReceiver">Receiver Name</label>
+              <input id="stockReceiver" value="New Receiver" />
+            </div>
+            <div class="field">
+              <label for="stockCartons">Cartons Issued</label>
+              <input id="stockCartons" type="number" min="0" value="10" />
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <button class="btn" id="addStock">Add Stock Issue</button>
+          </div>
+        </div>
+        <div class="card panel">
+          <h3>Stock Movement</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Issue ID</th>
+                  <th>Date</th>
+                  <th>Channel</th>
+                  <th>Receiver</th>
+                  <th>Cartons</th>
+                  <th>Unit Price</th>
+                  <th>Expected</th>
+                  <th>Payment</th>
+                </tr>
+              </thead>
+              <tbody id="stockRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="repayments">
+        <div class="card panel" style="margin-bottom: 14px;">
+          <h3>Add Repayment</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="paymentPayerId">Payer ID</label>
+              <input id="paymentPayerId" value="BB-001" />
+            </div>
+            <div class="field">
+              <label for="paymentPayer">Payer Name</label>
+              <input id="paymentPayer" value="Sample Woman A" />
+            </div>
+            <div class="field">
+              <label for="paymentAmount">Amount Paid</label>
+              <input id="paymentAmount" type="number" min="0" value="1000" />
+            </div>
+            <div class="field">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod">
+                <option>Cash</option>
+                <option>Transfer</option>
+                <option>POS</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <button class="btn" id="addPayment">Add Repayment</button>
+          </div>
+        </div>
+        <div class="layout-two">
+          <div class="card panel">
+            <h3>Repayment Tracker</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Payment ID</th>
+                    <th>Payer</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card panel">
+            <h3>Balances to Chase</h3>
+            <div class="risk-list" id="balanceRisks"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="field">
+        <div class="card panel">
+          <h3>Add Daily Field Activity</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="execName">Executive</label>
+              <input id="execName" value="Executive A" />
+            </div>
+            <div class="field">
+              <label for="location">Location</label>
+              <input id="location" value="Area 4" />
+            </div>
+            <div class="field">
+              <label for="retailersVisited">Retailers Visited</label>
+              <input id="retailersVisited" type="number" min="0" value="10" />
+            </div>
+            <div class="field">
+              <label for="cashCollected">Cash Collected</label>
+              <input id="cashCollected" type="number" min="0" value="0" />
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <button class="btn" id="addActivity">Add Activity</button>
+          </div>
+        </div>
+        <div class="card panel" style="margin-top: 14px;">
+          <h3>Field Activity Log</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Executive</th>
+                  <th>Location</th>
+                  <th>Retailers</th>
+                  <th>New Retailers</th>
+                  <th>Cartons</th>
+                  <th>Cash</th>
+                  <th>Risk</th>
+                </tr>
+              </thead>
+              <tbody id="fieldRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="card panel" style="margin-bottom: 14px;">
+          <h3>Add Price Check</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="priceExecutive">Executive</label>
+              <input id="priceExecutive" value="Executive A" />
+            </div>
+            <div class="field">
+              <label for="priceRetailer">Retailer / Location</label>
+              <input id="priceRetailer" value="New Retailer" />
+            </div>
+            <div class="field">
+              <label for="observedPrice">Observed Price</label>
+              <input id="observedPrice" type="number" min="0" value="300" />
+            </div>
+            <div class="field">
+              <label for="priceAction">Action Taken</label>
+              <input id="priceAction" value="No action" />
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <button class="btn" id="addPriceCheck">Add Price Check</button>
+          </div>
+        </div>
+        <div class="card panel">
+          <h3>Market Price Checks</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Check ID</th>
+                  <th>Date</th>
+                  <th>Executive</th>
+                  <th>Retailer</th>
+                  <th>Observed Price</th>
+                  <th>Target</th>
+                  <th>Compliance</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="priceRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="report">
+        <div class="layout-two">
+          <div class="card panel">
+            <h3>Daily MD Report</h3>
+            <div class="report-box" id="mdReport"></div>
+          </div>
+          <div class="card panel">
+            <h3>Manager Discipline Rules</h3>
+            <div class="risk-list">
+              <div class="risk"><b>Every carton must have a receiver.</b><span>No stock should leave Ginger Up without a record.</span></div>
+              <div class="risk"><b>Every payment must have proof.</b><span>Cash, transfer, receipt, and collector must be traceable.</span></div>
+              <div class="risk"><b>Every price breach must be reported.</b><span>The market target is NGN 300 to the final consumer.</span></div>
+              <div class="risk"><b>Every field executive must submit daily activity.</b><span>The Business Manager should never be blind to the field.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const prices = {
+      bulkBreaker: 230,
+      retailer: 270,
+      consumer: 300
+    };
+
+    const seed = {
+      stock: [
+        { id: "ISS-001", date: "2026-07-01", channel: "Bulk Breaker", receiverId: "BB-001", receiver: "Sample Woman A", cartons: 10, payment: "Open" },
+        { id: "ISS-002", date: "2026-07-01", channel: "Bulk Breaker", receiverId: "BB-002", receiver: "Sample Woman B", cartons: 8, payment: "Open" },
+        { id: "ISS-003", date: "2026-07-01", channel: "Retailer", receiverId: "RT-001", receiver: "Sample Retailer A", cartons: 5, payment: "Partial" }
+      ],
+      payments: [
+        { id: "PAY-001", payerId: "BB-001", payer: "Sample Woman A", amount: 1200, date: "2026-07-01", method: "Cash", status: "Confirmed" },
+        { id: "PAY-002", payerId: "RT-001", payer: "Sample Retailer A", amount: 700, date: "2026-07-01", method: "Transfer", status: "Pending Review" }
+      ],
+      field: [
+        { date: "2026-07-01", executive: "Executive A", location: "Area 1", retailers: 12, newRetailers: 3, cartons: 15, cash: 1900, risk: "Retailer asking for more margin" },
+        { date: "2026-07-01", executive: "Executive B", location: "Area 2", retailers: 8, newRetailers: 2, cartons: 8, cash: 0, risk: "Payment follow-up needed" }
+      ],
+      checks: [
+        { id: "PC-001", date: "2026-07-01", executive: "Executive A", retailer: "Sample Retailer A", observed: 300, action: "No action" },
+        { id: "PC-002", date: "2026-07-01", executive: "Executive B", retailer: "Sample Retailer C", observed: 400, action: "Warned retailer; review supply" }
+      ],
+      production: [
+        { batch: "BAT-001", date: "2026-07-01", produced: 100, damaged: 2 },
+        { batch: "BAT-002", date: "2026-07-02", produced: 120, damaged: 1 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem("gingerUpDashboard") || "null") || structuredClone(seed);
+
+    const money = value => `NGN ${Math.round(value).toLocaleString("en-NG")}`;
+    const byId = id => document.getElementById(id);
+    const productionCost = () => Number(byId("costInput")?.value || 0);
+    const womenShareRate = () => Number(byId("womenShareInput")?.value || 0) / 100;
+    const expectedFor = row => row.cartons * (row.channel === "Bulk Breaker" ? prices.bulkBreaker : prices.retailer);
+    const unitPriceFor = row => row.channel === "Bulk Breaker" ? prices.bulkBreaker : prices.retailer;
+    const nextId = (prefix, rows, key = "id") => {
+      const max = rows.reduce((highest, row) => {
+        const match = String(row[key] || "").match(/(\d+)$/);
+        return match ? Math.max(highest, Number(match[1])) : highest;
+      }, 0);
+      return `${prefix}-${String(max + 1).padStart(3, "0")}`;
+    };
+
+    function save() {
+      localStorage.setItem("gingerUpDashboard", JSON.stringify(state));
+    }
+
+    function metrics() {
+      const channel = byId("channelFilter").value;
+      const filteredStock = channel === "all" ? state.stock : state.stock.filter(row => row.channel === channel);
+      const totalCartons = filteredStock.reduce((sum, row) => sum + row.cartons, 0);
+      const bulkCartons = state.stock.filter(row => row.channel === "Bulk Breaker").reduce((sum, row) => sum + row.cartons, 0);
+      const retailerCartons = state.stock.filter(row => row.channel === "Retailer").reduce((sum, row) => sum + row.cartons, 0);
+      const expected = filteredStock.reduce((sum, row) => sum + expectedFor(row), 0);
+      const baseCost = filteredStock.reduce((sum, row) => sum + row.cartons * productionCost(), 0);
+      const grossProfit = expected - baseCost;
+      const grossMargin = expected ? grossProfit / expected * 100 : 0;
+      const bulkProfitPool = state.stock
+        .filter(row => row.channel === "Bulk Breaker")
+        .reduce((sum, row) => sum + row.cartons * (prices.retailer - prices.bulkBreaker), 0);
+      const womenProfitShare = bulkProfitPool * womenShareRate();
+      const companyBulkShare = bulkProfitPool - womenProfitShare;
+      const retailerMarketMargin = state.stock.reduce((sum, row) => sum + row.cartons * (prices.consumer - prices.retailer), 0);
+      const received = state.payments.reduce((sum, row) => sum + row.amount, 0);
+      const breaches = state.checks.filter(row => row.observed > prices.consumer).length;
+      const totalReleased = state.production.reduce((sum, row) => sum + row.produced - row.damaged, 0);
+      return {
+        totalCartons,
+        bulkCartons,
+        retailerCartons,
+        expected,
+        baseCost,
+        grossProfit,
+        grossMargin,
+        bulkProfitPool,
+        womenProfitShare,
+        companyBulkShare,
+        retailerMarketMargin,
+        received,
+        outstanding: Math.max(expected - received, 0),
+        breaches,
+        totalReleased,
+        closingStock: totalReleased - state.stock.reduce((sum, row) => sum + row.cartons, 0),
+        complianceRate: state.checks.length ? Math.round((state.checks.length - breaches) / state.checks.length * 100) : 100
+      };
+    }
+
+    function pill(text, type) {
+      return `<span class="pill ${type}">${text}</span>`;
+    }
+
+    function renderKpis() {
+      const m = metrics();
+      const items = [
+        ["Cartons Issued", m.totalCartons.toLocaleString(), "All recorded movement", "status-good"],
+        ["Expected Cash", money(m.expected), "From selected channel", "status-good"],
+        ["Cash Received", money(m.received), "All repayments logged", "status-good"],
+        ["Gross Profit", money(m.grossProfit), `Based on ${money(productionCost())} cost/carton`, m.grossProfit >= 0 ? "status-good" : "status-bad"],
+        ["Gross Margin", `${m.grossMargin.toFixed(1)}%`, "Profit divided by expected cash", m.grossMargin >= 10 ? "status-good" : "status-warn"],
+        ["BB Profit Pool", money(m.bulkProfitPool), "NGN 40 spread per bulk carton", "status-good"],
+        ["Outstanding", money(m.outstanding), "Cash still being chased", m.outstanding ? "status-warn" : "status-good"],
+        ["Price Breaches", m.breaches.toLocaleString(), "Selling above NGN 300", m.breaches ? "status-bad" : "status-good"],
+        ["Closing Stock", m.closingStock.toLocaleString(), "Produced less issued", m.closingStock < 20 ? "status-warn" : "status-good"]
+      ];
+      byId("kpis").innerHTML = items.map(([label, value, note, status]) => `
+        <div class="card kpi">
+          <label>${label}</label>
+          <strong class="${status}">${value}</strong>
+          <small>${note}</small>
+        </div>
+      `).join("");
+    }
+
+    function renderOverview() {
+      const m = metrics();
+      const maxCartons = Math.max(m.bulkCartons, m.retailerCartons, 1);
+      byId("channelBars").innerHTML = [
+        ["Bulk Breakers", m.bulkCartons, "green"],
+        ["Retailers", m.retailerCartons, "yellow"]
+      ].map(([label, value, color]) => `
+        <div class="bar-row">
+          <div class="bar-label"><span>${label}</span><b>${value} cartons</b></div>
+          <div class="track"><div class="fill ${color === "yellow" ? "yellow" : ""}" style="width:${value / maxCartons * 100}%"></div></div>
+        </div>
+      `).join("");
+
+      byId("complianceDonut").style.background = `conic-gradient(var(--green) 0deg ${m.complianceRate * 3.6}deg, var(--red) ${m.complianceRate * 3.6}deg 360deg)`;
+      byId("complianceText").textContent = `${m.complianceRate}%`;
+      byId("priceSummary").innerHTML = `
+        <div class="risk"><b>${m.breaches} price breach${m.breaches === 1 ? "" : "es"}</b><span>Any sale above NGN 300 should be escalated and corrected.</span></div>
+        <div class="risk"><b>${state.checks.length} checks completed</b><span>Business Executive should increase this daily by location.</span></div>
+      `;
+
+      byId("controlQuestions").innerHTML = [
+        ["Company gross profit", `${money(m.grossProfit)} after estimated product cost of ${money(m.baseCost)}.`],
+        ["Company gross margin", `${m.grossMargin.toFixed(1)}% on expected cash of ${money(m.expected)}.`],
+        ["Bulk breaker profit pool", `${money(m.bulkProfitPool)} from NGN ${prices.retailer - prices.bulkBreaker} spread per carton.`],
+        ["Women share", `${money(m.womenProfitShare)} based on ${(womenShareRate() * 100).toFixed(0)}% share setting.`],
+        ["Retailer market margin", `${money(m.retailerMarketMargin)} from NGN ${prices.consumer - prices.retailer} per carton sold to consumers.`]
+      ].map(([title, detail]) => `<div class="risk"><b>${title}</b><span>${detail}</span></div>`).join("");
+    }
+
+    function renderTables() {
+      byId("stockRows").innerHTML = state.stock.map(row => `
+        <tr>
+          <td>${row.id}</td>
+          <td>${row.date}</td>
+          <td>${row.channel}</td>
+          <td>${row.receiver}</td>
+          <td>${row.cartons}</td>
+          <td>${money(unitPriceFor(row))}</td>
+          <td>${money(expectedFor(row))}</td>
+          <td>${pill(row.payment, row.payment === "Open" ? "warn" : "good")}</td>
+        </tr>
+      `).join("");
+
+      byId("paymentRows").innerHTML = state.payments.map(row => `
+        <tr>
+          <td>${row.id}</td>
+          <td>${row.payer}</td>
+          <td>${money(row.amount)}</td>
+          <td>${row.date}</td>
+          <td>${row.method}</td>
+          <td>${pill(row.status, row.status === "Confirmed" ? "good" : "warn")}</td>
+        </tr>
+      `).join("");
+
+      const paidById = state.payments.reduce((acc, row) => {
+        acc[row.payerId] = (acc[row.payerId] || 0) + row.amount;
+        return acc;
+      }, {});
+      byId("balanceRisks").innerHTML = state.stock.map(row => {
+        const balance = expectedFor(row) - (paidById[row.receiverId] || 0);
+        return { row, balance };
+      }).filter(item => item.balance > 0).map(item => `
+        <div class="risk">
+          <b>${item.row.receiver}</b>
+          <span>${money(item.balance)} outstanding from ${item.row.cartons} cartons.</span>
+        </div>
+      `).join("") || `<div class="risk"><b>No open balances</b><span>All issued stock has been fully repaid.</span></div>`;
+
+      byId("fieldRows").innerHTML = state.field.map(row => `
+        <tr>
+          <td>${row.date}</td>
+          <td>${row.executive}</td>
+          <td>${row.location}</td>
+          <td>${row.retailers}</td>
+          <td>${row.newRetailers}</td>
+          <td>${row.cartons}</td>
+          <td>${money(row.cash)}</td>
+          <td>${row.risk || "None"}</td>
+        </tr>
+      `).join("");
+
+      byId("priceRows").innerHTML = state.checks.map(row => {
+        const ok = row.observed <= prices.consumer;
+        return `
+          <tr>
+            <td>${row.id}</td>
+            <td>${row.date}</td>
+            <td>${row.executive}</td>
+            <td>${row.retailer}</td>
+            <td>${money(row.observed)}</td>
+            <td>${money(prices.consumer)}</td>
+            <td>${pill(ok ? "Compliant" : "Non-Compliant", ok ? "good" : "bad")}</td>
+            <td>${row.action}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderReport() {
+      const m = metrics();
+      const date = byId("reportDate").value;
+      byId("mdReport").textContent =
+`GINGER UP DAILY BUSINESS REPORT
+Date: ${date}
+
+1. Stock issued: ${m.totalCartons} cartons
+2. Cash expected: ${money(m.expected)}
+3. Cash received: ${money(m.received)}
+4. Outstanding balance: ${money(m.outstanding)}
+5. Estimated gross profit: ${money(m.grossProfit)}
+6. Estimated gross margin: ${m.grossMargin.toFixed(1)}%
+7. Bulk breaker profit pool: ${money(m.bulkProfitPool)}
+8. Women profit share: ${money(m.womenProfitShare)}
+9. Retailer market margin: ${money(m.retailerMarketMargin)}
+10. Closing stock: ${m.closingStock} cartons
+11. Price breaches: ${m.breaches}
+12. Field activity entries: ${state.field.length}
+
+Manager comment:
+Profit is estimated using the dashboard cost/carton assumption. For exact net profit, replace the cost/carton with Ginger Up's true production and packaging cost.`;
+    }
+
+    function render() {
+      renderKpis();
+      renderOverview();
+      renderTables();
+      renderReport();
+    }
+
+    document.querySelectorAll(".tab").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+        button.classList.add("active");
+        byId(button.dataset.tab).classList.add("active");
+      });
+    });
+
+    byId("channelFilter").addEventListener("change", render);
+    byId("reportDate").addEventListener("change", renderReport);
+    byId("costInput").addEventListener("input", render);
+    byId("womenShareInput").addEventListener("input", render);
+
+    byId("addActivity").addEventListener("click", () => {
+      const today = byId("reportDate").value;
+      state.field.unshift({
+        date: today,
+        executive: byId("execName").value || "Business Executive",
+        location: byId("location").value || "Unspecified",
+        retailers: Number(byId("retailersVisited").value || 0),
+        newRetailers: 0,
+        cartons: 0,
+        cash: Number(byId("cashCollected").value || 0),
+        risk: "New entry added from dashboard"
+      });
+      save();
+      render();
+    });
+
+    byId("addStock").addEventListener("click", () => {
+      const today = byId("reportDate").value;
+      const channel = byId("stockChannel").value;
+      state.stock.unshift({
+        id: nextId("ISS", state.stock),
+        date: today,
+        channel,
+        receiverId: byId("stockReceiverId").value || (channel === "Bulk Breaker" ? "BB-NEW" : "RT-NEW"),
+        receiver: byId("stockReceiver").value || "New Receiver",
+        cartons: Number(byId("stockCartons").value || 0),
+        payment: "Open"
+      });
+      save();
+      render();
+    });
+
+    byId("addPayment").addEventListener("click", () => {
+      const today = byId("reportDate").value;
+      state.payments.unshift({
+        id: nextId("PAY", state.payments),
+        payerId: byId("paymentPayerId").value || "UNKNOWN",
+        payer: byId("paymentPayer").value || "Unknown Payer",
+        amount: Number(byId("paymentAmount").value || 0),
+        date: today,
+        method: byId("paymentMethod").value,
+        status: "Confirmed"
+      });
+      save();
+      render();
+    });
+
+    byId("addPriceCheck").addEventListener("click", () => {
+      const today = byId("reportDate").value;
+      state.checks.unshift({
+        id: nextId("PC", state.checks),
+        date: today,
+        executive: byId("priceExecutive").value || "Business Executive",
+        retailer: byId("priceRetailer").value || "Unknown Retailer",
+        observed: Number(byId("observedPrice").value || 0),
+        action: byId("priceAction").value || "No action"
+      });
+      save();
+      render();
+    });
+
+    byId("resetData").addEventListener("click", () => {
+      state = structuredClone(seed);
+      save();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
